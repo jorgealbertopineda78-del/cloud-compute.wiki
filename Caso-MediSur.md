@@ -133,3 +133,18 @@ Documento de 4 a 6 páginas, o presentación de 10 a 12 diapositivas:
 4. **Plan de seguridad**: responsabilidad compartida aplicada y controles de identidad *(pregunta 5)*.
 5. **Hoja de costos y ruta de migración por fases**, con la primera carga de trabajo señalada *(pregunta 7)*.
 6. **Registro de riesgos**: cinco riesgos con su mitigación *(preguntas de discusión)*.
+
+---
+
+## 8. Rúbrica de evaluación
+
+| Criterio | Peso | Qué se evalúa |
+|---|---|---|
+| Uso correcto del vocabulario técnico | 15 % | Los términos se usan bien y en el lugar que corresponde, no como adorno |
+| Justificación de decisiones | 25 % | Cada elección tiene una razón tomada del caso, no una razón genérica |
+| Diseño de disponibilidad y recuperación | 20 % | RTO y RPO diferenciados por aplicación y coherentes con el costo que implican |
+| Seguridad e identidad | 15 % | Responsabilidad compartida bien aplicada y controles concretos, no enunciados generales |
+| Realismo económico y de adopción | 15 % | Reconoce las restricciones reales de presupuesto, tiempo y tamaño del equipo |
+| Claridad del entregable | 10 % | Diagrama legible, tablas ordenadas, sin relleno |
+
+**El criterio de mayor peso es la justificación.** Una decisión técnicamente correcta pero sin argumento vale menos que una decisión discutible bien sustentada en los datos del caso.
