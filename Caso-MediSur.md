@@ -2,10 +2,6 @@
 
 **Fundamentos de Cloud Computing — actividad integradora**
 
-Cubre los bloques 01 Fundamentos · 02 Infraestructura y bloques de construcción · 03 Proveedores, seguridad y arquitectura · 04 Adopción, costos y futuro.
-
-> **Nota sobre el cuarto bloque.** El caso incluye deliberadamente el bloque 04. Sin él, el alumno describe una arquitectura pero nunca decide *cómo llegar a ella* ni *cuánto cuesta*, que es justo donde se cae la mayoría de los proyectos reales. Si tu sesión es corta, puedes trabajar las preguntas 1 a 5 y dejar las últimas dos como tarea.
-
 ---
 
 ## 1. La empresa
@@ -111,7 +107,7 @@ Clasifica cada aplicación según las **siete erres** y señala **por cuál empe
 
 ## 6. Preguntas de discusión
 
-Sin respuesta única. Para debate en clase, 10 a 15 minutos cada una.
+Sin respuesta única. Para debate en clase.
 
 **A. Ocho semanas y precio cerrado.**
 El proveedor ofrece mover todo tal cual. Es rápido, es barato de decidir y el director quiere resultados. ¿Lo aceptarían? ¿En qué condiciones sí? ¿Qué se está comprando además del traslado, y quién pagará esa cuenta y cuándo?
@@ -137,57 +133,3 @@ Documento de 4 a 6 páginas, o presentación de 10 a 12 diapositivas:
 4. **Plan de seguridad**: responsabilidad compartida aplicada y controles de identidad *(pregunta 5)*.
 5. **Hoja de costos y ruta de migración por fases**, con la primera carga de trabajo señalada *(pregunta 7)*.
 6. **Registro de riesgos**: cinco riesgos con su mitigación *(preguntas de discusión)*.
-
----
-
-## 8. Rúbrica sugerida
-
-| Criterio | Peso | Qué se busca |
-|---|---|---|
-| Uso correcto del vocabulario técnico | 15 % | Los términos se usan bien, no como adorno |
-| Justificación de decisiones | 25 % | Cada elección tiene una razón ligada al caso, no una razón genérica |
-| Diseño de disponibilidad y recuperación | 20 % | RTO y RPO diferenciados y coherentes con el costo |
-| Seguridad e identidad | 15 % | Responsabilidad compartida bien aplicada, controles concretos |
-| Realismo económico y de adopción | 15 % | Reconoce restricciones de presupuesto, tiempo y equipo |
-| Claridad del entregable | 10 % | Diagrama legible, tablas ordenadas, sin relleno |
-
----
-
-## 9. Guía de discusión para el instructor
-
-*No repartir junto con el caso.*
-
-### Preguntas de resolución
-
-**1. Diagnóstico.** Falla el autoservicio (todo pasa por dos personas), la elasticidad (capacidad fija) y el servicio medido (nadie sabe el costo por aplicación). Cumple parcialmente el acceso por red; la agrupación de recursos existe solo si hay virtualización. La falta de elasticidad es exactamente lo que produce 12 % de uso promedio y 78 % en diciembre: se compró para el pico y se paga todo el año. Los tres problemas de fondo esperados: punto único de falla, ausencia de plan de recuperación probado, y gobierno de identidades inexistente.
-
-**2. Aplicaciones.** El hallazgo clave es que **Microsoft 365 y el sistema de nómina ya son SaaS**: MediSur "ya está en la nube" sin haberlo decidido, así que la discusión no es *si* migrar sino *qué* y *cómo*. ERP: máquina virtual en IaaS, porque el fabricante no soporta contenedores —es la restricción explícita—. Portal de tienda en línea: candidato natural a PaaS o contenedores, pero es un monolito de 11 años sin pruebas, así que lo realista es rehospedar primero y replataformar después. Resultados de laboratorio: PaaS con base de datos gestionada. Punto de venta: no migra, es cliente local.
-
-**3. Despliegue y región.** La respuesta esperada es **nube pública con controles**, no nube privada por reflejo. Condiciones: región con residencia de datos aceptable, cifrado en reposo y en tránsito, control de accesos auditable, certificaciones del proveedor y aviso de privacidad correcto. Sobre zonas: dos zonas de disponibilidad resuelven exactamente lo que pasó el 14 de septiembre —la falla de un centro de datos—, pero no un desastre regional. Multi-región sería la respuesta a eso, y es prematura: MediSur ni siquiera tiene multi-zona.
-
-**4. Arquitectura.** Los 31 TB de estudios antiguos van a almacenamiento de objetos con ciclo de vida hacia nivel frío y luego archivo; el ahorro es de un orden de magnitud frente a discos de bloque. Bases de datos y discos de VM, a bloque. Serverless encaja claramente en notificaciones de resultados y procesamiento de reportes: intermitente y por evento. Base de datos gestionada, sin discusión, con seis personas en TI. El punto de venta suele generar el mejor debate: **no todo puede vivir en la nube**; necesita operación local con sincronización posterior, y es la puerta natural al cómputo en el borde.
-
-**5. Seguridad.** En ambos incidentes la falla fue del cliente, y migrar a la nube no habría evitado ninguno: solo cambia quién opera el hardware. Es el corazón del modelo de responsabilidad compartida. Controles esperados: autenticación multifactor obligatoria, prohibición de la cuenta raíz para trabajo diario, credenciales temporales por rol en lugar de llaves estáticas, gestor de secretos, y separación de entornos en cuentas distintas. Sobre el proveedor: la afinidad con Microsoft es un argumento fuerte con este equipo, pero el buen alumno argumenta ambos lados en lugar de casarse con una marca.
-
-**6. Continuidad.** Punto de venta y ERP: RTO de minutos, porque la tienda física para. Portal de tienda en línea: tolera más. Resultados de laboratorio: RPO cercano a cero, porque un resultado perdido es un paciente que vuelve a pincharse. La lección es que los objetivos se diferencian por impacto de negocio. El RPO real era de hasta 24 horas y el equipo creía tener uno mucho menor; falló el proceso, no la tecnología: respaldos sin prueba de restauración, cintas en el mismo edificio, baterías sin verificar.
-
-**7. Adopción y costos.** Rehospedar todo es rápido pero traslada la ineficiencia con factura mensual. Retirar: seguramente hay servidores heredados sin uso. Recomprar: ya ocurrió con nómina. Replataformar: base de datos a servicio gestionado. Refactorizar el portal, pero después de migrar, no durante. Empezar por el portal o por un entorno de pruebas —bajo riesgo, valor visible, aprendizaje para el equipo—; empezar por el ERP es el error clásico. A la comparación económica le faltan energía y climatización, espacio, licencias, horas del equipo dedicadas a mantener hardware, el costo de la caída (2.1 millones en un día), el capital inmovilizado y el riesgo de sobredimensionar. Sobre el modelo predictivo: antes hacen falta datos de venta por sucursal consolidados y confiables en un almacén analítico separado del transaccional. La inteligencia artificial es la última capa, no la primera.
-
-### Preguntas de discusión
-
-**A.** Lo que se compra además del traslado es deuda técnica y una factura mensual que sustituye a un activo depreciable sin haber corregido nada. Puede ser aceptable como puente si hay fecha de salida y presupuesto comprometido para replataformar. La trampa que hay que sacar a la superficie: el precio cerrado cubre la migración, no la operación.
-
-**B.** Separar requisito legal de percepción es el objetivo. La legislación exige controles y trazabilidad, no un servidor propio. Si alguien defiende la nube privada, pregunta quién probará las baterías esta vez. Buen momento para introducir soberanía y regiones soberanas sin caer en el mito.
-
-**C.** Con seis personas, reducir la curva de aprendizaje tiene valor económico real y el argumento es legítimo. Con veinte personas y capacidad de evaluar, el criterio se desplaza hacia servicios específicos, cumplimiento y precio negociado. El punto pedagógico: el mejor proveedor depende del contexto, no del ranking.
-
-**D.** Es la pregunta de cierre. Ninguno de los dos incidentes es un problema de tecnología: uno es mantenimiento no ejecutado y otro es ausencia de gestión de secretos. La nube habría reducido el impacto del primero —multi-zona—, pero no lo habría evitado como decisión, y no toca el segundo en absoluto. Sirve para desmontar la idea de que migrar arregla la operación.
-
----
-
-### Variantes rápidas
-
-- **Sesión de 90 minutos:** preguntas 1 a 5, más la discusión D. Entregable: diagrama y tabla de decisión.
-- **Trabajo por equipos:** dos preguntas por equipo y cierre con sesión de integración donde cada uno defienda su parte.
-- **Versión por proveedor:** repite el ejercicio pidiendo la solución en AWS, Azure y Google Cloud, y compara los nombres de servicio contra la tabla de equivalencias de la presentación.
-
