@@ -443,24 +443,7 @@ Son cifras de orden de magnitud. Verifiquen en la calculadora de precios de Azur
 
 ---
 
-## 13. Calendario sugerido
-
-| Semana | Objetivo | Cómo saben que terminaron |
-|---|---|---|
-| 1 | Equipo, repositorio, las dos VMs creadas, aplicación mínima en local | `curl localhost/health` responde |
-| 2 | Docker: imagen construida y publicada a mano en el registro | La imagen aparece en el registro |
-| 3 | Jenkins instalado, primer pipeline que clona y ejecuta pruebas | El pipeline corre al hacer push |
-| 4 | SonarQube integrado y quality gate rompiendo el build | Logran que falle a propósito |
-| 5 | Kubernetes instalado, despliegue manual con dos réplicas y sondas | `kubectl delete pod` y el pod vuelve |
-| 6 | Jenkins despliega a Kubernetes de forma automática | Push en `main` cambia `/version` solo |
-| 7 | **Prometheus, Grafana, los dos tableros y las tres alertas** | El tablero muestra datos reales |
-| 8 | Documento en Word, extras, ensayo de la presentación | Checklist de la sección 10 completo |
-
-**Las semanas 4 y 7 son donde se traba la mayoría.** Si llegan a la semana 5 sin el quality gate funcionando, pidan asesoría en lugar de seguir avanzando.
-
----
-
-## 14. Rúbrica
+## 13. Rúbrica
 
 | Criterio | Peso | Qué se evalúa |
 |---|---|---|
@@ -479,7 +462,7 @@ Son cifras de orden de magnitud. Verifiquen en la calculadora de precios de Azur
 
 ---
 
-## 15. Errores típicos
+## 14. Errores típicos
 
 | Error | Consecuencia | Cómo evitarlo |
 |---|---|---|
@@ -500,7 +483,7 @@ Son cifras de orden de magnitud. Verifiquen en la calculadora de precios de Azur
 
 ---
 
-## 16. Decisiones que debe tomar el equipo
+## 15. Decisiones que debe tomar el equipo
 
 Documéntenlas en la sección 10 del documento. No hay respuestas correctas, pero sí justificaciones malas.
 
