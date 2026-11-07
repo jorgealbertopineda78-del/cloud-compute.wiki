@@ -1,6 +1,6 @@
 # Trabajo final: automatización de entrega continua sobre Kubernetes
 
-**Cómputo en la Nube** · Equipos de 3 a 4 personas · 6 a 8 semanas
+**Cómputo en la Nube** · Equipos de 3 a 4 personas maximo
 Caso MediSur, S.A. de C.V.
 
 > **Entrega:** un documento en **Microsoft Word** más el repositorio.
